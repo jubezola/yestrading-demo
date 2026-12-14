@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`simulador sintético: determinismo > valores de referência estáveis (golden) 1`] = `
+[
+  26108,
+  25866,
+  26078,
+  491,
+  5,
+]
+`;

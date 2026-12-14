@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans-condensed/400.css';
+@import '@fontsource/ibm-plex-sans-condensed/500.css';
+@import '@fontsource/ibm-plex-sans-condensed/600.css';
+
+/*
+ * Design tokens do YeStrading (ver docs/design-tokens.md).
+ * Tema escuro é o padrão; claro é opcional. A paleta de alta/baixa tem variante para daltônicos.
+ */
+:root,
+:root[data-theme='dark'] {
+  --c-bg: #0f1a1f;
+  --c-panel: #15232a;
+  --c-raised: #1b2c34;
+  --c-line: #24363e;
+  --c-text: #dce6e8;
+  --c-muted: #8da3a9;
+  --c-brand: #b9a8ff;
+  --c-warn: #e8c35c;
+  --c-up: #3dbe8b;
+  --c-down: #ee736b;
+}
+
+:root[data-theme='light'] {
+  --c-bg: #eef2f3;
+  --c-panel: #ffffff;
+  --c-raised: #f5f8f9;
+  --c-line: #cfdadd;
+  --c-text: #14232a;
+  --c-muted: #4f656c;
+  --c-brand: #5b45d6;
+  --c-warn: #8a6400;
+  --c-up: #0f7a52;
+  --c-down: #c0352c;
+}
+
+:root[data-palette='cb'] {
+  --c-up: #4c9be8;
+  --c-down: #f0a030;
+}
+:root[data-theme='light'][data-palette='cb'] {
+  --c-up: #1f66b3;
+  --c-down: #a85f00;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-panel: var(--c-panel);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-brand: var(--c-brand);
+  --color-warn: var(--c-warn);
+  --color-up: var(--c-up);
+  --color-down: var(--c-down);
+  --font-sans: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  /* escala modular 1.2 (terça menor), base 14px para alta densidade */
+  --text-2xs: 0.7rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.875rem;
+  --text-lg: 1.05rem;
+  --text-xl: 1.26rem;
+  --text-2xl: 1.51rem;
+  --text-clock: 2.6rem;
+}
+
+html {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

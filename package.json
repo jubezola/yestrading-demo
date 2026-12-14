@@ -1,0 +1,43 @@
+{
+  "name": "yestrading",
+  "private": true,
+  "version": "0.0.0",
+  "description": "YeStrading — corretora local de paper trading com coach de IA (y.e.s)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "start": "pnpm --filter @yestrading/web build && pnpm --filter @yestrading/server start",
+    "lan": "pnpm --filter @yestrading/web build && pnpm --filter @yestrading/server lan",
+    "build": "pnpm -r build",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:pg": "vitest run --project server --mode pg",
+    "bot": "pnpm --filter @yestrading/bot cli",
+    "e2e": "pnpm --filter @yestrading/web build && playwright test",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "backup": "pnpm --filter @yestrading/server backup"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/smtp-server": "^3.5.13",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fast-check": "^4.11.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "smtp-server": "^3.21.9",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

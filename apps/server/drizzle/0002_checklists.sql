@@ -1,0 +1,1 @@
+ALTER TABLE `sessions` ADD `checklists_json` text DEFAULT '{}' NOT NULL;

@@ -1,0 +1,43 @@
+{
+  "name": "@yestrading/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/main.ts",
+    "start": "tsx src/main.ts --serve-web",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.browser.json",
+    "backup": "tsx src/backup-cli.ts",
+    "lan": "tsx src/main.ts --lan",
+    "capacity": "tsx scripts/capacity.ts",
+    "ws-load": "tsx scripts/ws-load.ts",
+    "ws-compression": "tsx scripts/ws-compression.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.7",
+    "@libsql/client": "^0.18.0",
+    "@yestrading/coach": "workspace:*",
+    "@yestrading/engine": "workspace:*",
+    "@yestrading/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "hash-wasm": "^4.13.0",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
+    "stripe": "^23.2.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "drizzle-kit": "^0.31.11",
+    "ws": "^8.23.1"
+  }
+}

@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`rng determinístico > valores de referência estáveis entre plataformas (golden) 1`] = `
+[
+  "0.146686037071",
+  "0.403532048222",
+  "0.052798221121",
+  "0.169408964692",
+  "0.862846414559",
+]
+`;

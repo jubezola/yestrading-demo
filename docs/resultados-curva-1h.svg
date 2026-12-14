@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" font-family="sans-serif" font-size="12">
+<rect width="800" height="300" fill="#fff"/>
+<line x1="60" x2="780" y1="90.15239006644128" y2="90.15239006644128" stroke="#999" stroke-dasharray="4"/>
+<text x="5" y="94.15239006644128">1000</text>
+<text x="5" y="34">1005</text>
+<text x="5" y="274">985</text>
+<polyline points="60.0,90.2 410.0,210.4" fill="none" stroke="#2a6fdb" stroke-width="1.5"/>
+<text x="60" y="18">Desenvolvimento: 1 operações</text>
+<polyline points="420.0,90.2 770.0,210.3" fill="none" stroke="#2a6fdb" stroke-width="1.5"/>
+<text x="420" y="18">Validação: 1 operações</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" font-family="sans-serif" font-size="12">
+<rect width="800" height="300" fill="#fff"/>
+<line x1="60" x2="780" y1="149.99999999999864" y2="149.99999999999864" stroke="#999" stroke-dasharray="4"/>
+<text x="5" y="153.99999999999864">1000</text>
+<text x="5" y="34">1005</text>
+<text x="5" y="274">995</text>
+<polyline points="60.0,150.0" fill="none" stroke="#2a6fdb" stroke-width="1.5"/>
+<text x="60" y="18">Desenvolvimento: 0 operações</text>
+</svg>

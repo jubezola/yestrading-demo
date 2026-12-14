@@ -1,0 +1,44 @@
+{
+  "capital": 1000,
+  "timeZone": "Europe/Lisbon",
+  "cooldownAfterGap": 20,
+  "strategy": {
+    "atrPeriod": 14,
+    "pivotWing": 2,
+    "structureMinDiffAtr": 0.1,
+    "zoneLookback": 200,
+    "zoneToleranceAtr": 0.5,
+    "zoneMaxWidthAtr": 0.75,
+    "zoneMinTouches": 2,
+    "zoneBreakAtr": 0.1,
+    "strongBodyPct": 0.7,
+    "strongRangeAtr": 1.2,
+    "hammerWickBody": 2,
+    "hammerOppositeWickPct": 0.15,
+    "hammerMinBodyPct": 0.05,
+    "pullbackMin": 2,
+    "pullbackMax": 10,
+    "pullbackBodyRatio": 0.5,
+    "stopBufferAtr": 0.1,
+    "minNetRR": 2,
+    "maxCostRiskPct": 0.15
+  },
+  "risk": {
+    "riskPct": 0.01,
+    "maxLeverage": 3,
+    "maxConsecutiveStops": 2,
+    "maxDailyLossPct": 0.03,
+    "maxDrawdownPct": 0.1
+  },
+  "market": {
+    "symbol": "BTCUSDT",
+    "interval": "15m",
+    "pointValue": 1,
+    "qtyStep": 0.00001,
+    "minQty": 0.00001,
+    "minNotional": 5,
+    "feePct": 0.001,
+    "spreadPct": 0.0001,
+    "slippagePct": 0.0002
+  }
+}

@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint, typecheck, test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      # E2E com o Chrome já instalado nos runners (Playwright não baixa navegador)
+      - run: pnpm e2e
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-${{ matrix.os }}
+          path: test-results/
+          retention-days: 7
+
+  saas:
+    name: SaaS (Postgres real + imagem Docker)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # a suíte inteira do servidor no Postgres (um banco novo por teste)
+      - run: pnpm vitest run --project server --mode pg
+        env:
+          YES_TEST_PG_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+      - run: docker build -t yestrading:ci .
+      - run: |
+          docker run -d --name yes --network host \
+            -e PORT=8080 \
+            -e YES_LEGAL_NAME="Empresa de CI" -e YES_LEGAL_TAX_ID="00.000.000/0001-00" \
+            -e YES_LEGAL_ADDRESS="Endereço de CI" -e YES_PRIVACY_EMAIL="privacidade@ci.test" \
+            -e DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres \
+            yestrading:ci
+          node apps/server/scripts/smoke-saas.mjs http://127.0.0.1:8080
+      - if: always()
+        run: docker logs yes || true
