@@ -27,9 +27,7 @@ export default defineConfig(({ mode }) => {
   /** Build sem servidor (`--mode browser`): o servidor inteiro roda na página, banco no navegador. */
   const BROWSER_BACKEND = mode === 'browser' || process.env.VITE_BROWSER_BACKEND === '1';
   return {
-    define: BROWSER_BACKEND
-      ? { 'import.meta.env.VITE_BROWSER_BACKEND': JSON.stringify('1') }
-      : {},
+    define: BROWSER_BACKEND ? { 'import.meta.env.VITE_BROWSER_BACKEND': JSON.stringify('1') } : {},
     plugins: [react(), tailwindcss(), ...(BROWSER_BACKEND ? [browserDb()] : [])],
     resolve: {
       alias: BROWSER_BACKEND
